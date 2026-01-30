@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  crypto-news-bot:
+    build: .
+    container_name: crypto-news-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    command: python src/main.py

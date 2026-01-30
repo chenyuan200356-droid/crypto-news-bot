@@ -1,0 +1,115 @@
+# Telegram Bot Configuration
+telegram:
+  bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+  chat_id: "YOUR_CHANNEL_ID"  # 格式: @your_channel 或 -100xxxxxxxxxx
+
+# AI配置 - 选择使用OpenAI或Claude
+ai:
+  provider: "openai"  # 可选: "openai" 或 "claude"
+  model: "gpt-4o"     # OpenAI模型: gpt-4o, gpt-4-turbo, gpt-3.5-turbo
+                      # Claude模型: claude-sonnet-4-20250514
+  openai_api_key: "YOUR_OPENAI_API_KEY"
+
+# Anthropic Claude API (如果使用Claude)
+anthropic:
+  api_key: "YOUR_ANTHROPIC_API_KEY"
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 2000
+
+# 任务调度配置
+scheduler:
+  default_interval: 15  # 分钟
+  tier1_interval: 5     # Tier1高频监控间隔（分钟）
+
+# 数据源分级配置
+sources:
+  tier1:
+    # 监管与巨头（优先处理）
+    - name: "SEC Official"
+      type: "rss"
+      url: "https://www.sec.gov/rss/news/press-release.xml"
+      priority: 1
+    - name: "Federal Reserve"
+      type: "rss"
+      url: "https://www.federalreserve.gov/feeds/press_all.xml"
+      priority: 1
+    - name: "Binance Announcements"
+      type: "web"
+      url: "https://www.binance.com/en/support/announcement"
+      priority: 1
+    # Twitter源（可选）- 需要Twitter API密钥才能启用
+    # 取消注释以下行并配置Twitter API后可使用
+    # - name: "BlackRock Twitter"
+    #   type: "twitter"
+    #   handle: "BlackRock"
+    #   priority: 1
+    # - name: "Jerome Powell Twitter"
+    #   type: "twitter"
+    #   handle: "federalreserve"
+    #   priority: 1
+    # - name: "Gary Gensler Twitter"
+    #   type: "twitter"
+    #   handle: "GaryGensler"
+    #   priority: 1
+    # - name: "CZ Twitter"
+    #   type: "twitter"
+    #   handle: "cz_binance"
+    #   priority: 1
+      
+  tier2:
+    # 专业媒体
+    - name: "CoinDesk"
+      type: "rss"
+      url: "https://www.coindesk.com/arc/outboundfeeds/rss/"
+    - name: "Cointelegraph"
+      type: "rss"
+      url: "https://cointelegraph.com/rss"
+    - name: "The Block"
+      type: "rss"
+      url: "https://www.theblock.co/rss.xml"
+    - name: "Decrypt"
+      type: "rss"
+      url: "https://decrypt.co/feed"
+    - name: "Bloomberg Crypto"
+      type: "rss"
+      url: "https://feeds.bloomberg.com/crypto/news.rss"
+      
+  tier3:
+    # RWA与链上数据
+    - name: "RWA.xyz"
+      type: "api"
+      url: "https://api.rwa.xyz/projects"
+    - name: "DeFiLlama TVL"
+      type: "api"
+      url: "https://api.llama.fi/protocols"
+    - name: "CoinMarketCap"
+      type: "api"
+      url: "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest"
+
+# 关键词配置
+keywords:
+  whitelist:
+    crypto: ["BTC", "Bitcoin", "ETH", "Ethereum", "Solana", "SOL", "代币化", "tokenization"]
+    rwa: ["RWA", "Real World Asset", "代币化", "黄金", "Gold", "XAU", "国债", "treasuries"]
+    macro: ["Fed", "美联储", "利率", "interest rate", "通胀", "inflation", "Powell", "Lagarde", "Yellen"]
+    regulation: ["SEC", "CFTC", "监管", "regulation", "Gensler", "ETF", "approval", "批准"]
+    assets: ["USD", "EUR", "JPY", "S&P 500", "Nasdaq", "原油", "crude oil"]
+    
+  blacklist: ["Airdrop", "空投", "Meme", "NFT", "GameFi", "Giveaway", "赠品", "抽奖", "KOL观点", "分析师预测"]
+
+# 去重配置
+deduplication:
+  time_window: 3600  # 1小时内相同逻辑去重（秒）
+  similarity_threshold: 0.9  # 语义相似度阈值
+
+# 数据库配置
+database:
+  type: "sqlite"
+  path: "data/news_cache.db"
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/bot.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5

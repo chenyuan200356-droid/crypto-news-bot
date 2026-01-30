@@ -1,0 +1,28 @@
+# Core dependencies
+anthropic==0.40.0
+openai==1.12.0
+python-telegram-bot==21.0.1
+PyYAML==6.0.1
+
+# Data fetching
+feedparser==6.0.11
+requests==2.31.0
+beautifulsoup4==4.12.3
+tweepy==4.14.0
+
+# Scheduling and async
+APScheduler==3.10.4
+aiohttp==3.9.5
+
+# Database
+sqlalchemy==2.0.30
+aiosqlite==0.20.0
+
+# NLP and similarity
+sentence-transformers==2.7.0
+scikit-learn==1.5.0
+numpy==1.26.4
+
+# Utilities
+python-dotenv==1.0.1
+pytz==2024.1
