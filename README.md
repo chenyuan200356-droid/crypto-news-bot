@@ -440,7 +440,7 @@ MIT License
 
 ## 📧 联系方式
 
-有问题？在GitHub上提Issue或发邮件到 [your-email]
+有问题？在GitHub上提Issue或发邮件到 [chenyuan200356@gmail.com]
 
 ---
 
